@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>English Practice — Subject "it"</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --off-white: #F8F6F2;
+    --beige: #D4C9B8;
+    --copper: #B84018;
+    --copper-light: #E06830;
+    --copper-pale: #FAE8DF;
+    --gold: #C8913A;
+    --slate: #0B1825;
+    --slate-mid: #1E3A50;
+    --charcoal: #3A3530;
+    --muted: #7A6E65;
+    --success-bg: #EAF3DE;
+    --success-text: #27500A;
+    --success-border: #639922;
+    --error-bg: #FCEBEB;
+    --error-text: #791F1F;
+    --error-border: #E24B4A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--cream); }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--cream);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  .header {
+    background: var(--slate);
+    padding: 20px 20px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: var(--copper-light);
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--copper-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #F8F6F2;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--copper-light);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .progress-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+
+  .screen { display: none; padding: 16px; }
+  .screen.active { display: block; }
+
+  .ex-tag {
+    display: inline-block;
+    background: var(--copper-pale);
+    color: var(--copper);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .ex-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--slate);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .ex-instr {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .card {
+    background: var(--off-white);
+    border: 0.5px solid var(--beige);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .item-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--copper);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 13px;
+    margin-bottom: 7px;
+    background: white;
+    border: 0.5px solid var(--beige);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--charcoal);
+    cursor: pointer;
+    line-height: 1.5;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt-btn:last-of-type { margin-bottom: 0; }
+  .opt-btn:active { background: var(--cream); }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); pointer-events: none; }
+  .opt-btn.wrong { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); pointer-events: none; }
+  .opt-btn.neutral-done { pointer-events: none; opacity: 0.5; }
+
+  .feedback {
+    font-size: 13px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin-top: 9px;
+    line-height: 1.5;
+    border-left: 3px solid;
+  }
+  .feedback.ok { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+  .feedback.no { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+
+  .reflection-box {
+    background: white;
+    border-left: 3px solid var(--copper-light);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--charcoal);
+    line-height: 1.6;
+    margin: 14px 0;
+  }
+
+  .sent-text {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    border: 0.5px solid var(--beige);
+    border-radius: 8px;
+    background: white;
+    color: var(--charcoal);
+    resize: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  textarea:focus { outline: none; border-color: var(--copper); }
+  textarea:disabled { background: var(--cream); color: var(--muted); }
+
+  .check-btn {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 8px 16px;
+    background: white;
+    border: 0.5px solid var(--copper);
+    color: var(--copper);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .check-btn:active { background: var(--copper-pale); }
+
+  .email-block {
+    background: white;
+    border: 0.5px solid var(--beige);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    color: var(--charcoal);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .email-block p { margin-bottom: 7px; }
+  .email-block p:last-child { margin-bottom: 0; }
+  .err-span {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-radius: 3px;
+    padding: 1px 3px;
+    font-weight: 500;
+  }
+
+  .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+  .nav-btn {
+    flex: 1;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 0.5px solid var(--copper);
+    background: white;
+    color: var(--copper);
+    transition: background 0.15s;
+  }
+  .nav-btn:active { background: var(--copper-pale); }
+  .nav-btn.primary { background: var(--copper); color: white; border-color: var(--copper); }
+  .nav-btn.primary:active { background: var(--copper-light); }
+
+  .result-screen { padding: 20px 16px; }
+  .score-ring {
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    border: 3px solid var(--copper);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--copper);
+    background: var(--copper-pale);
+  }
+  .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--slate);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .result-sub {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .result-card {
+    background: var(--off-white);
+    border: 0.5px solid var(--beige);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    border-bottom: 0.5px solid var(--beige);
+    font-size: 13px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row span:first-child { color: var(--muted); }
+  .result-row span:last-child { font-weight: 500; color: var(--copper); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Hotel Bookings English</div>
+  <div class="header-title">Subject "it" — Practice</div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <div class="progress-text" id="prog-text">0 / 4</div>
+  </div>
+</div>
+
+<div id="s1" class="screen active">
+  <div style="margin-top:16px">
+    <div class="ex-tag">Exercise 1 of 4</div>
+    <div class="ex-title">Consciousness-raising</div>
+    <div class="ex-instr">Tap the correct sentence in each pair.</div>
+    <div id="mc-items"></div>
+    <div id="reflection-box" style="display:none" class="reflection-box"><strong>Why?</strong> In Portuguese, "Foi um prazer" works without a subject pronoun. In English, every sentence must have a subject. When there is no person or thing as the subject, we use "it" as a placeholder — "it" does not refer to anything specific; it just fills the subject slot.</div>
+    <div class="nav-row" id="mc-nav" style="display:none">
+      <button class="nav-btn primary" onclick="goTo(2)">Next exercise &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="s2" class="screen">
+  <div style="margin-top:16px">
+    <div class="ex-tag">Exercise 2 of 4</div>
+    <div class="ex-title">Error correction</div>
+    <div class="ex-instr">Find the error and rewrite the full sentence. If it is already correct, type: Correct</div>
+    <div id="corr-items"></div>
+    <div class="nav-row" id="corr-nav" style="display:none">
+      <button class="nav-btn primary" onclick="goTo(3)">Next exercise &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="s3" class="screen">
+  <div style="margin-top:16px">
+    <div class="ex-tag">Exercise 3 of 4</div>
+    <div class="ex-title">Sentence completion</div>
+    <div class="ex-instr">Fill in each blank with <strong>It is</strong>, <strong>It was</strong>, <strong>It seems</strong> or <strong>It appears</strong>.</div>
+    <div id="fill-items"></div>
+    <div class="nav-row" id="fill-nav" style="display:none">
+      <button class="nav-btn primary" onclick="goTo(4)">Next exercise &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="s4" class="screen">
+  <div style="margin-top:16px">
+    <div class="ex-tag">Exercise 4 of 4</div>
+    <div class="ex-title">Email editing</div>
+    <div class="ex-instr">The email below has 5 errors. The errors are highlighted. Correct each one below.</div>
+    <div class="email-block" id="email-display"></div>
+    <div id="email-items"></div>
+    <div class="nav-row" id="email-nav" style="display:none">
+      <button class="nav-btn primary" onclick="goTo(5)">See my results &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div id="s5" class="screen">
+  <div class="result-screen" style="margin-top:8px">
+    <div class="score-ring" id="score-ring">0%</div>
+    <div class="result-title" id="result-title">Well done!</div>
+    <div class="result-sub" id="result-sub">Here is your score.</div>
+    <div class="result-card" id="result-rows"></div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="restart()">Try again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const mcData = [
+  { opts: ['a) Was a pleasure speaking with you.', 'b) It was a pleasure speaking with you.'], correct: 1 },
+  { opts: ['a) Is not possible to change the reservation at this stage.', 'b) It is not possible to change the reservation at this stage.'], correct: 1 },
+  { opts: ['a) It seems the room is still available for that date.', 'b) Seems the room is still available for that date.'], correct: 0 },
+  { opts: ['a) Was a last-minute cancellation, so the room is now free.', 'b) It was a last-minute cancellation, so the room is now free.'], correct: 1 },
+  { opts: ['a) It is important to confirm your booking 24 hours in advance.', 'b) Is important to confirm your booking 24 hours in advance.'], correct: 0 },
+  { opts: ['a) Was great to have you staying with us.', 'b) It was great to have you staying with us.'], correct: 1 },
+];
+
+const corrData = [
+  { s: '"Was three days ago that the guest made the reservation."', a: 'It was three days ago that the guest made the reservation.', ok: false },
+  { s: '"It is our policy to send a confirmation email within 24 hours."', a: 'Correct', ok: true },
+  { s: '"Is different from what the guest originally requested."', a: 'It is different from what the guest originally requested.', ok: false },
+  { s: '"It seems there was a problem with the payment."', a: 'Correct', ok: true },
+  { s: '"Was incredible how quickly the team resolved the issue."', a: 'It was incredible how quickly the team resolved the issue.', ok: false },
+  { s: '"Is not possible to guarantee a sea view room at this time."', a: 'It is not possible to guarantee a sea view room at this time.', ok: false },
+  { s: '"It was a long check-in process, but the guest was very patient."', a: 'Correct', ok: true },
+  { s: '"Was a great stay according to the feedback form."', a: 'It was a great stay according to the feedback form.', ok: false },
+  { s: '"It is important that we respond before the end of the day."', a: 'Correct', ok: true },
+  { s: '"Is unclear whether the guest requested a twin or a double room."', a: 'It is unclear whether the guest requested a twin or a double room.', ok: false },
+];
+
+const fillData = [
+  { s: '_____ a pleasure to assist you with your reservation.', ans: ['it was', 'it is'] },
+  { s: '_____ not possible to process a refund at this stage.', ans: ['it is'] },
+  { s: '_____ that the booking was made under a different name.', ans: ['it seems', 'it appears'] },
+  { s: '_____ three nights in total, from Friday to Monday.', ans: ['it was', 'it is'] },
+  { s: '_____ important to confirm all details before the guest\'s arrival.', ans: ['it is'] },
+  { s: '_____ that the guest did not receive the confirmation email.', ans: ['it seems', 'it appears'] },
+  { s: '_____ a last-minute request, so availability is limited.', ans: ['it was', 'it is'] },
+  { s: '_____ our pleasure to welcome you back to the hotel.', ans: ['it is', 'it was'] },
+  { s: '_____ unclear whether the early check-in was approved.', ans: ['it is', 'it was'] },
+  { s: '_____ a difficult situation, but we handled it professionally.', ans: ['it was'] },
+];
+
+const emailParts = [
+  { text: 'Dear Mr. Whitfield,', err: false },
+  { text: 'Thank you for contacting us. <err>Was</err> a pleasure to receive your message and we are sorry to hear about your experience during your recent stay.', err: true, phrase: 'Was', fix: 'It was a pleasure to receive your message and we are sorry to hear about your experience during your recent stay.' },
+  { text: 'After reviewing your booking, <err>is</err> clear that you reserved a sea view room and were given a different room upon arrival. We sincerely apologise for this.', err: true, phrase: 'is', fix: 'It is clear that you reserved a sea view room and were given a different room upon arrival.' },
+  { text: '<err>Was</err> an overbooking situation in that room category, which we should have communicated to you before your arrival.', err: true, phrase: 'Was', fix: 'It was an overbooking situation in that room category, which we should have communicated to you before your arrival.' },
+  { text: '<err>Is</err> important to us that every guest has the experience they paid for, and in this case we did not meet that standard.', err: true, phrase: 'Is', fix: 'It is important to us that every guest has the experience they paid for.' },
+  { text: 'We would like to offer you a full refund of the price difference. <err>Was</err> processed this morning and you should see it in your account within five business days.', err: true, phrase: 'Was', fix: 'It was processed this morning and you should see it in your account within five business days.' },
+  { text: 'As a gesture of goodwill, we are also offering you a 20% discount on your next stay. Please use the code WELCOME20 at the time of reservation.', err: false },
+  { text: 'We hope to welcome you back soon.', err: false },
+  { text: 'Warm regards,\nAna Lima\nReservations Team', err: false },
+];
+
+let mcState, corrState, fillState, emailState, scores;
+
+function norm(s) { return s.toLowerCase().trim().replace(/[""".,]/g,'').replace(/\s+/g,' '); }
+
+function init() {
+  mcState = mcData.map(() => ({ done: false, chosen: null }));
+  corrState = corrData.map(() => ({ done: false, val: '' }));
+  fillState = fillData.map(() => ({ done: false, val: '' }));
+  emailState = emailParts.filter(p => p.err).map(() => ({ done: false, val: '' }));
+  scores = [0, 0, 0, 0];
+  buildMC(); buildCorr(); buildFill(); buildEmail();
+  updateProgress(0);
+}
+
+function updateProgress(n) {
+  const pct = Math.round((n / 4) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = n + ' / 4';
+}
+
+function goTo(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  window.scrollTo(0, 0);
+  updateProgress(n - 1);
+  if (n === 5) buildResults();
+}
+
+function buildMC() {
+  const wrap = document.getElementById('mc-items');
+  wrap.innerHTML = '';
+  mcData.forEach((item, i) => {
+    const st = mcState[i];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="item-num">' + (i+1) + ' of ' + mcData.length + '</div>';
+    item.opts.forEach((opt, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      if (st.done) {
+        if (j === item.correct) btn.classList.add('correct');
+        else if (j === st.chosen) btn.classList.add('wrong');
+        else btn.classList.add('neutral-done');
+      } else {
+        btn.onclick = () => { chooseMC(i, j); };
+      }
+      card.appendChild(btn);
+    });
+    if (st.done) {
+      const fb = document.createElement('div');
+      fb.className = 'feedback ' + (st.chosen === item.correct ? 'ok' : 'no');
+      fb.textContent = st.chosen === item.correct ? 'Correct!' : 'Not quite. The correct sentence is highlighted above.';
+      card.appendChild(fb);
+    }
+    wrap.appendChild(card);
+  });
+  const allDone = mcState.every(s => s.done);
+  document.getElementById('reflection-box').style.display = allDone ? 'block' : 'none';
+  document.getElementById('mc-nav').style.display = allDone ? 'flex' : 'none';
+}
+
+function chooseMC(i, j) {
+  if (mcState[i].done) return;
+  mcState[i] = { done: true, chosen: j };
+  if (j === mcData[i].correct) scores[0]++;
+  buildMC();
+}
+
+function buildCorr() {
+  const wrap = document.getElementById('corr-items');
+  wrap.innerHTML = '';
+  corrData.forEach((item, i) => {
+    const st = corrState[i];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="item-num">' + (i+1) + ' of ' + corrData.length + '</div><div class="sent-text">' + item.s + '</div>';
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.placeholder = 'Type your answer here...';
+    ta.value = st.val;
+    if (st.done) ta.disabled = true;
+    card.appendChild(ta);
+    if (!st.done) {
+      const btn = document.createElement('button');
+      btn.className = 'check-btn';
+      btn.textContent = 'Check';
+      btn.onclick = () => { checkCorr(i, ta.value); };
+      card.appendChild(btn);
+    } else {
+      const isOk = norm(st.val) === norm(item.a);
+      const fb = document.createElement('div');
+      fb.className = 'feedback ' + (isOk ? 'ok' : 'no');
+      fb.textContent = isOk ? 'Well done!' : 'Answer: ' + item.a;
+      card.appendChild(fb);
+    }
+    wrap.appendChild(card);
+  });
+  const allDone = corrState.every(s => s.done);
+  document.getElementById('corr-nav').style.display = allDone ? 'flex' : 'none';
+}
+
+function checkCorr(i, val) {
+  corrState[i] = { done: true, val };
+  if (norm(val) === norm(corrData[i].a)) scores[1]++;
+  buildCorr();
+}
+
+function buildFill() {
+  const wrap = document.getElementById('fill-items');
+  wrap.innerHTML = '';
+  fillData.forEach((item, i) => {
+    const st = fillState[i];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="item-num">' + (i+1) + ' of ' + fillData.length + '</div><div class="sent-text">' + item.s + '</div>';
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.placeholder = 'Type the full sentence...';
+    ta.value = st.val;
+    if (st.done) ta.disabled = true;
+    card.appendChild(ta);
+    if (!st.done) {
+      const btn = document.createElement('button');
+      btn.className = 'check-btn';
+      btn.textContent = 'Check';
+      btn.onclick = () => { checkFill(i, ta.value); };
+      card.appendChild(btn);
+    } else {
+      const isOk = item.ans.some(a => norm(st.val).startsWith(norm(a)));
+      const fb = document.createElement('div');
+      fb.className = 'feedback ' + (isOk ? 'ok' : 'no');
+      fb.textContent = isOk ? 'Correct!' : 'Accepted: ' + item.ans.join(' / ');
+      card.appendChild(fb);
+    }
+    wrap.appendChild(card);
+  });
+  const allDone = fillState.every(s => s.done);
+  document.getElementById('fill-nav').style.display = allDone ? 'flex' : 'none';
+}
+
+function checkFill(i, val) {
+  fillState[i] = { done: true, val };
+  if (fillData[i].ans.some(a => norm(val).startsWith(norm(a)))) scores[2]++;
+  buildFill();
+}
+
+function buildEmail() {
+  const disp = document.getElementById('email-display');
+  disp.innerHTML = '';
+  emailParts.forEach(part => {
+    let html = part.text.replace(/<err>(.*?)<\/err>/g, '<span class="err-span">$1</span>');
+    html.split('\n').forEach(line => {
+      const p = document.createElement('p');
+      p.innerHTML = line;
+      disp.appendChild(p);
+    });
+  });
+
+  const errors = emailParts.filter(p => p.err);
+  const wrap = document.getElementById('email-items');
+  wrap.innerHTML = '';
+  errors.forEach((item, i) => {
+    const st = emailState[i];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="item-num">Error ' + (i+1) + '</div><div class="sent-text" style="font-size:13px;color:var(--muted)">Correct the sentence with: <strong style="color:var(--copper)">"' + item.phrase + '"</strong></div>';
+    const ta = document.createElement('textarea');
+    ta.rows = 2;
+    ta.placeholder = 'Rewrite the corrected sentence...';
+    ta.value = st.val;
+    if (st.done) ta.disabled = true;
+    card.appendChild(ta);
+    if (!st.done) {
+      const btn = document.createElement('button');
+      btn.className = 'check-btn';
+      btn.textContent = 'Check';
+      btn.onclick = () => { checkEmail(i, ta.value); };
+      card.appendChild(btn);
+    } else {
+      const key = norm(item.fix.split(' ').slice(0,4).join(' '));
+      const isOk = norm(st.val).includes(key);
+      const fb = document.createElement('div');
+      fb.className = 'feedback ' + (isOk ? 'ok' : 'no');
+      fb.textContent = isOk ? 'Well done!' : 'Suggested answer: ' + item.fix;
+      card.appendChild(fb);
+    }
+    wrap.appendChild(card);
+  });
+  const allDone = emailState.every(s => s.done);
+  document.getElementById('email-nav').style.display = allDone ? 'flex' : 'none';
+}
+
+function checkEmail(i, val) {
+  emailState[i] = { done: true, val };
+  const item = emailParts.filter(p => p.err)[i];
+  const key = norm(item.fix.split(' ').slice(0,4).join(' '));
+  if (norm(val).includes(key)) scores[3]++;
+  buildEmail();
+}
+
+function buildResults() {
+  const maxes = [6, 10, 10, 5];
+  const labels = ['Exercise 1', 'Exercise 2', 'Exercise 3', 'Exercise 4'];
+  const total = scores.reduce((a,b)=>a+b,0);
+  const totalMax = maxes.reduce((a,b)=>a+b,0);
+  const pct = Math.round((total/totalMax)*100);
+  document.getElementById('score-ring').textContent = pct + '%';
+  document.getElementById('result-title').textContent = pct >= 80 ? 'Great work!' : pct >= 50 ? 'Good effort!' : 'Keep going!';
+  document.getElementById('result-sub').textContent = 'You got ' + total + ' out of ' + totalMax + ' items correct.';
+  const rows = document.getElementById('result-rows');
+  rows.innerHTML = labels.map((l,i) => '<div class="result-row"><span>' + l + '</span><span>' + scores[i] + ' / ' + maxes[i] + '</span></div>').join('');
+  updateProgress(4);
+}
+
+function restart() {
+  init();
+  goTo(1);
+}
+
+init();
+</script>
+</body>
+</html>
